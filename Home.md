@@ -2,6 +2,8 @@
 
 轻松的让你在 VSCode 上使用洛谷。
 
+本文档按当前开发版本维护。扩展市场中的已发布版本可能暂时不包含最新修复，具体版本请以 [GitHub Releases](https://github.com/yltx/vscode-luogu/releases) 为准。
+
 ## 目录
 
 - [安装与入门](Installation) — 安装扩展、基本配置
@@ -28,6 +30,15 @@
 2. 按 `Ctrl+Alt+G L` 登录洛谷账号
 3. 按 `Ctrl+Alt+G P` 查看题目
 4. 按 `Ctrl+Alt+G S` 提交代码
+
+## 当前功能
+
+- 支持洛谷当前 9 级难度体系，包括「普及」「提高」和「NOI/NOI+/CTS」
+- 支持密码、Cookie、TOTP 和邮箱验证码登录
+- 支持比赛详情、报名、排行榜、比赛模式提交
+- 支持洛谷动态题单分类
+- 支持专栏创建、编辑、元数据修改和删除
+- 支持将题目样例发送至 Competitive Programming Helper
 
 ## 开发者
 

@@ -47,7 +47,7 @@
 ### `luogu.defaultDifficulty`
 
 - **类型：** enum
-- **可选值：** 暂无评定, 入门, 普及-, 普及/提高-, 普及+/提高, 提高+/省选-, 省选/NOI-, NOI/NOI+/CTSC
+- **可选值：** 暂无评定, 入门, 普及-, 普及, 普及+/提高-, 提高, 提高+/省选-, 省选/NOI-, NOI/NOI+/CTS
 - **说明：** 随机跳题时的默认难度。
 
 ### `luogu.showSelectProblemsetHint`

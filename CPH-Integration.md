@@ -13,7 +13,7 @@ CPH（Competitive Programming Helper）是一个 VS Code 扩展，用于在本�
 
 ### 方式一：题目页面按钮
 
-在题目查看器中，如果检测到 CPH 运行，会显示「传送至 CPH」按钮。点击即可发送。
+在题目查看器中，如果检测到 CPH 运行，会显示「传送至 CPH」按钮。扩展会尝试连接 `127.0.0.1` 和 `localhost`，点击后将题目与样例发送到 CPH。
 
 ### 方式二：快捷键
 
@@ -74,3 +74,23 @@ CPH 在 `源文件目录/.cph/` 下创建 `.源文件名_md5hash.prob` 文件，
 | `luogu.cphStyle` | `"ProblemID"` | 文件命名方式 |
 | `luogu.cphPort` | `27121` | CPH 通信端口 (1-65535) |
 | `luogu.guessProblemID` | `false` | 从 CPH 配置猜测题目编号 |
+
+## 常见问题
+
+### 页面没有显示「传送至 CPH」
+
+1. 确认已安装并启动 Competitive Programming Helper
+2. 在 CPH 中确认 Companion/监听服务已经启动
+3. 检查 `luogu.cphPort` 是否与 CPH 监听端口一致，默认是 `27121`
+4. 重开题目页面，让扩展重新探测服务
+
+### 点击后没有创建文件
+
+- 扩展会在连接超时、连接被拒绝、HTTP 状态异常或返回内容无效时显示明确错误
+- 检查防火墙或安全软件是否阻止 VS Code 访问本机端口
+- 若 CPH 使用了非默认端口，请同时修改 VS Code 设置
+- 确认没有其他程序占用该端口
+
+### 只能通过 localhost 或 127.0.0.1 访问
+
+扩展会依次尝试两个本机地址，因此两种绑定方式都受支持。若两者都失败，通常是 CPH 服务未启动或端口配置不一致。

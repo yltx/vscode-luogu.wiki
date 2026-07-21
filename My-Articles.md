@@ -33,7 +33,6 @@
 | 修改文章分类 | 选择新的分类 |
 | 显示/隐藏文章 | 切换公开/私有 |
 | 删除文章 | 永久删除（需确认） |
-| 申请/撤回全站推荐 | 申请推荐或撤回申请 |
 | 修改关联的题目 | 仅限「题解」分类 |
 | 修改置顶量 | 设置文章置顶优先级 (0-255) |
 | 复制链接 | 复制文章 URL |
@@ -72,6 +71,8 @@
 
 - 如果文章的全站推荐已通过（`promoteStatus == 2`），保存时会警告内容修改可能导致重新审核
 - 文章内容使用洛谷 Markdown 格式（支持 LaTeX）
+- 修改标题、分类、可见性、关联题目或置顶量时，扩展会先读取可编辑文章的完整正文，再提交元数据变更
+- 如果洛谷没有返回完整正文，扩展会停止写入并提示错误，不会用空字符串覆盖原文
 
 ## 文章分类
 
@@ -86,12 +87,9 @@
 7. 休闲·娱乐
 8. 闲话
 
-## 内部机制
+## 注意事项
 
-- 使用 `vscode.FileSystemProvider` 实现虚拟文件系统
-- 文章列表从 `/article/mine?_contentOnly` 分页获取
-- 创建：POST `/api/article/new`
-- 编辑：POST `/api/article/edit/{lid}`
-- 删除：POST `/api/article/delete/{lid}`
-- 推荐申请：POST `/api/article/requestPromotion/{lid}`
-- 推荐撤回：POST `/api/article/withdrawPromotion/{lid}`
+- 创建、编辑和删除均使用洛谷当前文章接口
+- 文章列表使用 `vscode.FileSystemProvider` 映射为虚拟 Markdown 文件
+- 删除文章不可恢复，请在确认框中核对标题
+- 若保存失败，编辑器中的本地内容仍会保留，可在恢复登录或网络后再次保存

@@ -28,6 +28,8 @@ code --install-extension vscode-luogu.vsix
 - VS Code 1.25.0 或更高版本
 - 网络连接（访问 luogu.com.cn）
 
+建议使用扩展市场或 GitHub Releases 中的最新版本。洛谷接口发生变化时，旧版本可能出现登录、比赛、题单或专栏功能异常。
+
 ## 首次使用
 
 安装完成后：
